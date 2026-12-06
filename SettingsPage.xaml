@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LLMCompanion.SettingsPage"
+             Title="Настройки LLM"
+             BackgroundColor="#F4F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+
+            <Label Text="Мост" FontSize="15" FontAttributes="Bold" TextColor="#222" />
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Адрес моста QuasarBridge (healthz на /healthz)" FontSize="12" TextColor="#8A8F9C" />
+                <Entry x:Name="BridgeUrlEntry" Placeholder="https://192.168.0.122:8443" FontSize="14" />
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="#E3E7F0" />
+
+            <Label Text="LLM для Алисы" Style="{StaticResource Headline}" TextColor="#222" />
+
+            <!-- Preset picker -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Пресет" FontSize="12" TextColor="#8A8F9C" />
+                <Picker x:Name="PresetPicker" Title="Выбери LLM" FontSize="14" />
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="#E3E7F0" />
+
+            <!-- Endpoint fields -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Base URL (OpenAI-совместимый endpoint)" FontSize="12" TextColor="#8A8F9C" />
+                <Entry x:Name="BaseUrlEntry" Placeholder="http://192.168.0.176:8080/v1" FontSize="14" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Модель" FontSize="12" TextColor="#8A8F9C" />
+                <Entry x:Name="ModelEntry" Placeholder="bonsai-2.5-27b" FontSize="14" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="API-ключ (если нужен)" FontSize="12" TextColor="#8A8F9C" />
+                <Entry x:Name="ApiKeyEntry" Placeholder="оставь пустым для локальных LLM" IsPassword="True" FontSize="14" />
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="#E3E7F0" />
+
+            <!-- System prompt -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Системный промпт" FontSize="12" TextColor="#8A8F9C" />
+                <Editor x:Name="SystemPromptEditor" AutoSize="TextChanges" FontSize="14"
+                        Placeholder="Какой у LLM должен быть характер…" />
+            </VerticalStackLayout>
+
+            <!-- Temperature -->
+            <VerticalStackLayout Spacing="2">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Temperature" FontSize="12" TextColor="#8A8F9C" />
+                    <Label x:Name="TempLabel" Grid.Column="1" Text="0.7" FontSize="12" TextColor="#222" />
+                </Grid>
+                <Slider x:Name="TempSlider" Minimum="0" Maximum="2" Value="0.7" ValueChanged="OnTempChanged" />
+            </VerticalStackLayout>
+
+            <!-- Max tokens -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Max tokens (лимит длины ответа)" FontSize="12" TextColor="#8A8F9C" />
+                <Entry x:Name="MaxTokensEntry" Keyboard="Numeric" Text="1024" FontSize="14" />
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="#E3E7F0" />
+
+            <!-- Actions -->
+            <Grid ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="💾 Сохранить" Clicked="OnSave" />
+                <Button Grid.Column="1" Text="🔌 Проверить связь" BackgroundColor="#3A3F4B" TextColor="White" Clicked="OnTest" />
+            </Grid>
+
+            <Label x:Name="TestResultLabel" Text="" FontSize="13" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+
+            <Label Text="Подсказка: адрес моста — сервер, где стоит QuasarBridge. Для LLM с телефона указывай LAN-адрес (напр. 192.168.0.176), а не 127.0.0.1 — это сам телефон."
+                   FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+
+            <BoxView HeightRequest="1" Color="#E3E7F0" />
+
+            <!-- Update via GitHub -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Обновление через GitHub" FontSize="15" FontAttributes="Bold" TextColor="#222" />
+                <Label Text="Репозиторий (owner/repo) с релизами APK — приложение проверит новую версию." FontSize="12" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                <Entry x:Name="GitHubRepoEntry" Placeholder="owner/repo, напр. ihar/llmcompanion" FontSize="14" />
+                <Button x:Name="CheckUpdateBtn" Text="🔄 Проверить обновления" Clicked="OnCheckUpdate" HorizontalOptions="Start" />
+                <Label x:Name="UpdateResultLabel" Text="" FontSize="13" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

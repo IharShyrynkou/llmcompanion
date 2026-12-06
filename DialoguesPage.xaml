@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LLMCompanion.DialoguesPage"
+             Title="Диалоги"
+             BackgroundColor="#F4F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+
+            <Label Text="Диалоги Алисы" Style="{StaticResource Headline}" TextColor="#222" />
+            <Label Text="Чем мост отвечает на голосовые вопросы колонки." FontSize="13" TextColor="#8A8F9C" />
+
+            <Button x:Name="RefreshBtn" Text="🔄 Обновить" Clicked="OnRefresh" HorizontalOptions="Start" />
+
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" RowSpacing="8" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Режим" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="ModeLabel" Grid.Column="1" Text="—" FontSize="13" FontAttributes="Bold" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="1" Text="Лог диалогов" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="LogLabel" Grid.Column="1" Grid.Row="1" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="2" Text="Ошибок лога" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="FailuresLabel" Grid.Column="1" Grid.Row="2" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="3" Text="Кадров голос → ответ" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="FramesLabel" Grid.Column="1" Grid.Row="3" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="4" Text="Контекст диалога" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="ContextLabel" Grid.Column="1" Grid.Row="4" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="5" Text="Маршрутизация" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="RoutingLabel" Grid.Column="1" Grid.Row="5" Text="—" FontSize="13" TextColor="#222" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label x:Name="NoteLabel"
+                   Text="Полная история разговоров не отдаётся по HTTP — мост пишет её в файл conversations.jsonl на своём сервере (/opt/quasar-bridge/runtime/). Здесь — сводка из healthz."
+                   FontSize="12" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

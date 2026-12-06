@@ -1,0 +1,15 @@
+# .NET / build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# Android / MAUI published output (APK ships via GitHub Releases, not the repo)
+apk/
+Resource.Designer.cs
+
+# OS noise
+.DS_Store
+Thumbs.db

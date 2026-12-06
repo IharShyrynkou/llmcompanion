@@ -1,0 +1,15 @@
+<Shell
+    x:Class="LLMCompanion.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:LLMCompanion"
+    Title="QuasarBridge">
+
+    <TabBar>
+        <ShellContent Title="Мост"      ContentTemplate="{DataTemplate local:StatusPage}"     Route="StatusPage" />
+        <ShellContent Title="Чат"       ContentTemplate="{DataTemplate local:ChatPage}"       Route="ChatPage" />
+        <ShellContent Title="Настройки" ContentTemplate="{DataTemplate local:SettingsPage}"   Route="SettingsPage" />
+        <ShellContent Title="Диалоги"   ContentTemplate="{DataTemplate local:DialoguesPage}"  Route="DialoguesPage" />
+    </TabBar>
+
+</Shell>

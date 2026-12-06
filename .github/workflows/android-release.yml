@@ -1,0 +1,36 @@
+name: Android release
+
+# Builds the APK and attaches it to a GitHub Release.
+# Triggers on a version tag (v*) or manually via workflow_dispatch.
+# Note: .NET 11 is preview — setup-dotnet pulls the 11.0.x preview SDK.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
+
+      - name: Publish signed APK
+        run: dotnet publish LLMCompanion.csproj -f net11.0-android -c Release -o out
+
+      - name: Attach APK to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LLMCompanion.StatusPage"
+             Title="Мост"
+             BackgroundColor="#F4F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+
+            <Label Text="QuasarBridge" Style="{StaticResource Headline}" TextColor="#222" />
+            <Label Text="Мост Алисы ↔ твой сервер ↔ LLM. Статус моста, колонки и сервисов дома." FontSize="13" TextColor="#8A8F9C" />
+
+            <!-- Bridge health -->
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*" RowSpacing="8" ColumnSpacing="12">
+                        <Label Grid.Column="0" Text="Мост" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="BridgeStatusLabel" Grid.Column="1" Text="—" FontSize="13" FontAttributes="Bold" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="1" Text="Режим" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="BridgeModeLabel" Grid.Column="1" Grid.Row="1" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="2" Text="Голос → ответ" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="BridgeFramesLabel" Grid.Column="1" Grid.Row="2" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="3" Text="AirPlay" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="BridgeAirplayLabel" Grid.Column="1" Grid.Row="3" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="4" Text="Маршрутизация" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="BridgeRoutingLabel" Grid.Column="1" Grid.Row="4" Text="—" FontSize="13" TextColor="#222" />
+
+                        <Label Grid.Column="0" Grid.Row="5" Text="Лог диалогов" FontSize="13" TextColor="#8A8F9C" />
+                        <Label x:Name="BridgeLogLabel" Grid.Column="1" Grid.Row="5" Text="—" FontSize="13" TextColor="#222" />
+                    </Grid>
+                    <Button x:Name="BridgeRefreshBtn" Text="🔄 Обновить статус моста" Clicked="OnRefreshBridge" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- LLM test -->
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="LLM, что отвечает Алисе" FontSize="13" FontAttributes="Bold" TextColor="#222" />
+                    <Label x:Name="LlmEndpointLabel" Text="" FontSize="12" TextColor="#8A8F9C" LineBreakMode="CharacterWrap" />
+                    <Button x:Name="LlmTestBtn" Text="🔌 Проверить LLM" Clicked="OnTestLlm" HorizontalOptions="Start" />
+                    <Label x:Name="LlmTestResult" Text="" FontSize="13" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Services -->
+            <Label Text="Сервисы дома" FontSize="15" FontAttributes="Bold" TextColor="#222" />
+            <Button x:Name="CheckAllBtn" Text="🔄 Проверить всё" Clicked="OnCheckAll" HorizontalOptions="Start" />
+
+            <CollectionView x:Name="ServiceList" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,3" Padding="12,10" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
+                            <Grid ColumnDefinitions="Auto,*,Auto" RowSpacing="10" ColumnSpacing="10">
+                                <Ellipse Grid.Column="0" WidthRequest="12" HeightRequest="12" VerticalOptions="Center">
+                                    <Ellipse.Fill>
+                                        <SolidColorBrush Color="{Binding DotColor}" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="#1B1D23" />
+                                    <Label Text="{Binding Url}" FontSize="11" TextColor="#8A8F9C" LineBreakMode="CharacterWrap" />
+                                    <Label Text="{Binding StatusText}" FontSize="11" TextColor="#8A8F9C" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="2" Text="Открыть" FontSize="12" Padding="10,6"
+                                        BackgroundColor="#E3E7F0" TextColor="#333" CornerRadius="8"
+                                        Clicked="OnOpenService" CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
