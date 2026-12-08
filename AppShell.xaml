@@ -10,6 +10,8 @@
         <ShellContent Title="Чат"       ContentTemplate="{DataTemplate local:ChatPage}"       Route="ChatPage" />
         <ShellContent Title="Настройки" ContentTemplate="{DataTemplate local:SettingsPage}"   Route="SettingsPage" />
         <ShellContent Title="Диалоги"   ContentTemplate="{DataTemplate local:DialoguesPage}"  Route="DialoguesPage" />
+        <ShellContent Title="Поддержка" ContentTemplate="{DataTemplate local:SupportPage}"    Route="SupportPage" />
+        <ShellContent Title="Обновления" ContentTemplate="{DataTemplate local:UpdatesPage}"   Route="UpdatesPage" />
     </TabBar>
 
 </Shell>

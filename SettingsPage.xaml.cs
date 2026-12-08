@@ -23,6 +23,7 @@ public partial class SettingsPage : ContentPage
         MaxTokensEntry.Text = s.MaxTokens.ToString();
         BridgeUrlEntry.Text = s.BridgeUrl;
         GitHubRepoEntry.Text = s.GitHubRepo;
+        TelegramChatIdEntry.Text = s.TelegramChatId;
         PresetPicker.SelectedItem = s.ActivePreset;
     }
 
@@ -50,6 +51,7 @@ public partial class SettingsPage : ContentPage
         ActivePreset = PresetPicker.SelectedItem as string ?? "Свой endpoint",
         BridgeUrl = string.IsNullOrWhiteSpace(BridgeUrlEntry.Text) ? "https://192.168.0.122:8443" : BridgeUrlEntry.Text.Trim(),
         GitHubRepo = (GitHubRepoEntry.Text ?? "").Trim(),
+        TelegramChatId = (TelegramChatIdEntry.Text ?? "").Trim(),
     };
 
     async void OnSave(object sender, EventArgs e)
@@ -58,6 +60,21 @@ public partial class SettingsPage : ContentPage
         AppServices.Current = s;
         AppServices.Store.Save(s);
         await DisplayAlert("Сохранено", $"Мост: {s.BridgeUrl}\nLLM: {s.Model} · {s.BaseUrl}", "OK");
+    }
+
+    async void OnReset(object sender, EventArgs e)
+    {
+        bool yes = await DisplayAlert(
+            "Сброс настроек",
+            "Вернуть все настройки к значениям по умолчанию? История чата не тронется.",
+            "Сбросить", "Отмена");
+        if (!yes) return;
+        var s = new LlmSettings();
+        AppServices.Current = s;
+        AppServices.Store.Save(s);
+        Load(s);
+        TestResultLabel.Text = "Настройки сброшены к значениям по умолчанию.";
+        TestResultLabel.TextColor = Colors.Green;
     }
 
     async void OnTest(object sender, EventArgs e)

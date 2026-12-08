@@ -3,29 +3,30 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LLMCompanion.ChatPage"
              Title="Чат"
-             BackgroundColor="#F4F6FB">
+             BackgroundColor="{AppThemeBinding Light=#F4F6FB, Dark=#12141A}">
 
     <Grid RowDefinitions="Auto,*,Auto" Padding="8">
 
         <!-- Header: active model + clear button -->
         <HorizontalStackLayout Grid.Row="0" Spacing="8" Padding="4,2">
             <VerticalStackLayout Spacing="0" HorizontalOptions="StartAndExpand">
-                <Label x:Name="ModelLabel" Text="LLM" FontSize="13" FontAttributes="Bold" TextColor="#222" />
+                <Label x:Name="ModelLabel" Text="LLM" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
                 <Label x:Name="EndpointLabel" Text="" FontSize="11" TextColor="#8A8F9C" />
             </VerticalStackLayout>
             <Button x:Name="ClearBtn" Text="Очистить" FontSize="12" Padding="12,6"
-                    BackgroundColor="#E3E7F0" TextColor="#333" CornerRadius="8"
+                    BackgroundColor="{AppThemeBinding Light=#E3E7F0, Dark=#2A3040}" TextColor="{AppThemeBinding Light=#333, Dark=#E8EAF0}" CornerRadius="8"
                     Clicked="OnClear" />
         </HorizontalStackLayout>
 
         <!-- Message list -->
-        <CollectionView x:Name="ChatList" Grid.Row="1" SelectionMode="None" Margin="0,6">
+        <CollectionView x:Name="ChatList" Grid.Row="1" SelectionMode="None" Margin="0,6"
+                        ItemsUpdatingScrollMode="KeepLastItemInView">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame Margin="4,3" Padding="12,8" CornerRadius="14" HasShadow="False" BorderColor="Transparent">
                         <Frame.Style>
                             <Style TargetType="Frame">
-                                <Setter Property="BackgroundColor" Value="#FFFFFF" />
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" />
                                 <Style.Triggers>
                                     <DataTrigger TargetType="Frame" Binding="{Binding Role}" Value="user">
                                         <Setter Property="BackgroundColor" Value="#512BD4" />
@@ -40,7 +41,7 @@
                                         <Setter Property="TextColor" Value="#512BD4" />
                                         <Style.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding Role}" Value="user">
-                                                <Setter Property="TextColor" Value="#FFFFFF" />
+                                                <Setter Property="TextColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -52,7 +53,7 @@
                                         <Setter Property="TextColor" Value="#1B1D23" />
                                         <Style.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding Role}" Value="user">
-                                                <Setter Property="TextColor" Value="#FFFFFF" />
+                                                <Setter Property="TextColor" Value="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -68,7 +69,7 @@
         <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Padding="4,6" RowSpacing="8" ColumnSpacing="8">
             <Editor x:Name="InputEditor" Grid.Column="0" Placeholder="Сообщение…"
                     AutoSize="TextChanges" FontSize="15"
-                    BackgroundColor="#FFFFFF" />
+                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" />
             <Button x:Name="SendBtn" Grid.Column="1" Text="➤" FontSize="18"
                     Padding="16,10" CornerRadius="10" Clicked="OnSend" VerticalOptions="End" />
         </Grid>

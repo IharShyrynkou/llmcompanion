@@ -3,77 +3,141 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LLMCompanion.StatusPage"
              Title="Мост"
-             BackgroundColor="#F4F6FB">
+             BackgroundColor="{AppThemeBinding Light=#F4F6FB, Dark=#12141A}">
 
     <ScrollView>
         <VerticalStackLayout Padding="18" Spacing="14">
 
-            <Label Text="QuasarBridge" Style="{StaticResource Headline}" TextColor="#222" />
-            <Label Text="Мост Алисы ↔ твой сервер ↔ LLM. Статус моста, колонки и сервисов дома." FontSize="13" TextColor="#8A8F9C" />
+            <Label Text="QuasarBridge" Style="{StaticResource Headline}" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
+            <Label Text="Мост Алисы ↔ твой сервер ↔ LLM. Статус моста, колонки и журнал событий." FontSize="13" TextColor="#8A8F9C" />
 
             <!-- Bridge health -->
-            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
                 <VerticalStackLayout Spacing="10">
-                    <Grid ColumnDefinitions="Auto,*" RowSpacing="8" ColumnSpacing="12">
-                        <Label Grid.Column="0" Text="Мост" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="BridgeStatusLabel" Grid.Column="1" Text="—" FontSize="13" FontAttributes="Bold" TextColor="#222" />
+                    <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="12">
+                        <Label Grid.Column="0" Grid.Row="0" Text="Мост" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Label x:Name="BridgeStatusLabel" Grid.Column="1" Grid.Row="0" Text="—" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" VerticalOptions="Center" />
 
-                        <Label Grid.Column="0" Grid.Row="1" Text="Режим" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="BridgeModeLabel" Grid.Column="1" Grid.Row="1" Text="—" FontSize="13" TextColor="#222" />
+                        <Label Grid.Column="0" Grid.Row="1" Text="Режим" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Label x:Name="BridgeModeLabel" Grid.Column="1" Grid.Row="1" Text="—" FontSize="13" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" VerticalOptions="Center" />
 
-                        <Label Grid.Column="0" Grid.Row="2" Text="Голос → ответ" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="BridgeFramesLabel" Grid.Column="1" Grid.Row="2" Text="—" FontSize="13" TextColor="#222" />
+                        <Label Grid.Column="0" Grid.Row="2" Text="Голос → ответ" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Label x:Name="BridgeFramesLabel" Grid.Column="1" Grid.Row="2" Text="—" FontSize="13" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" VerticalOptions="Center" />
 
-                        <Label Grid.Column="0" Grid.Row="3" Text="AirPlay" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="BridgeAirplayLabel" Grid.Column="1" Grid.Row="3" Text="—" FontSize="13" TextColor="#222" />
+                        <Label Grid.Column="0" Grid.Row="3" Text="AirPlay" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Label x:Name="BridgeAirplayLabel" Grid.Column="1" Grid.Row="3" Text="—" FontSize="13" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" VerticalOptions="Center" />
 
-                        <Label Grid.Column="0" Grid.Row="4" Text="Маршрутизация" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="BridgeRoutingLabel" Grid.Column="1" Grid.Row="4" Text="—" FontSize="13" TextColor="#222" />
+                        <Label Grid.Column="0" Grid.Row="4" Text="Маршрутизация" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Label x:Name="BridgeRoutingLabel" Grid.Column="1" Grid.Row="4" Text="—" FontSize="13" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" VerticalOptions="Center" />
 
-                        <Label Grid.Column="0" Grid.Row="5" Text="Лог диалогов" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="BridgeLogLabel" Grid.Column="1" Grid.Row="5" Text="—" FontSize="13" TextColor="#222" />
+                        <Label Grid.Column="0" Grid.Row="5" Text="Лог диалогов" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Label x:Name="BridgeLogLabel" Grid.Column="1" Grid.Row="5" Text="—" FontSize="13" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" VerticalOptions="Center" />
                     </Grid>
+                    <Label x:Name="BridgeUrlLabel" Text="" FontSize="11" TextColor="#8A8F9C" LineBreakMode="CharacterWrap" />
                     <Button x:Name="BridgeRefreshBtn" Text="🔄 Обновить статус моста" Clicked="OnRefreshBridge" HorizontalOptions="Start" />
+                    <Label x:Name="BridgeUpdatedLabel" Text="" FontSize="11" TextColor="#8A8F9C" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Bridge management -->
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Управление мостом" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="12">
+                        <Label Grid.Column="0" Grid.Row="0" Text="Режим" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Picker x:Name="ModePicker" Grid.Column="1" Grid.Row="0" Title="observe" SelectedIndexChanged="OnAdminPickerChanged"
+                                MinimumWidthRequest="130">
+                            <Picker.Items><x:String>observe</x:String><x:String>hybrid</x:String></Picker.Items>
+                        </Picker>
+
+                        <Label Grid.Column="0" Grid.Row="1" Text="Лог диалогов" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Switch x:Name="SwitchLog" Grid.Column="1" Grid.Row="1" Toggled="OnAdminSwitchToggled" OnColor="#3FB56B" />
+
+                        <Label Grid.Column="0" Grid.Row="2" Text="Контекст диалога" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Switch x:Name="SwitchContext" Grid.Column="1" Grid.Row="2" Toggled="OnAdminSwitchToggled" OnColor="#3FB56B" />
+
+                        <Label Grid.Column="0" Grid.Row="3" Text="Слушать после ответа" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Switch x:Name="SwitchListen" Grid.Column="1" Grid.Row="3" Toggled="OnAdminSwitchToggled" OnColor="#3FB56B" />
+
+                        <Label Grid.Column="0" Grid.Row="4" Text="Звук ожидания" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Switch x:Name="SwitchProgress" Grid.Column="1" Grid.Row="4" Toggled="OnAdminSwitchToggled" OnColor="#3FB56B" />
+
+                        <Label Grid.Column="0" Grid.Row="5" Text="Веб-инструмент ассистента" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Switch x:Name="SwitchWeb" Grid.Column="1" Grid.Row="5" Toggled="OnAdminSwitchToggled" OnColor="#3FB56B" />
+
+                        <Label Grid.Column="0" Grid.Row="6" Text="Маршрут по умолчанию" FontSize="13" TextColor="#8A8F9C" VerticalOptions="Center" />
+                        <Picker x:Name="RoutePicker" Grid.Column="1" Grid.Row="6" Title="classify" SelectedIndexChanged="OnAdminPickerChanged"
+                                MinimumWidthRequest="130">
+                            <Picker.Items>
+                                <x:String>classify</x:String><x:String>yandex</x:String><x:String>llm</x:String><x:String>home</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+                    <HorizontalStackLayout Spacing="10">
+                        <Button x:Name="ApplyReloadBtn" Text="♻️ Применить" Clicked="OnApplyReload" FontSize="12" Padding="12,8" />
+                        <Button x:Name="ApplyRestartBtn" Text="🔄 Перезапуск моста" Clicked="OnApplyRestart" FontSize="12" Padding="12,8"
+                                BackgroundColor="{AppThemeBinding Light=#E3E7F0, Dark=#2A3040}" TextColor="{AppThemeBinding Light=#333, Dark=#E8EAF0}" CornerRadius="8" />
+                    </HorizontalStackLayout>
+                    <Label x:Name="AdminStatusLabel" Text="Конфигурация моста: …" FontSize="12" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                    <Label Text="Переключатели сохраняются в конфиг моста сразу; часть настроек применяется после «Применить» или «Перезапуск» (API панели диагностики, порт 2704)." FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Music remote (hidden for now: transport push to the column is still experimental) -->
+            <Frame x:Name="MusicCardFrame" IsVisible="False" Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Пульт музыки" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
+                    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto" RowSpacing="8" ColumnSpacing="8">
+                        <Button x:Name="MusicPrevBtn" Grid.Column="0" Grid.Row="0" Text="⏮ Пред." FontSize="12" Padding="6,8" Clicked="OnMusicAction" />
+                        <Button x:Name="MusicPauseBtn" Grid.Column="1" Grid.Row="0" Text="⏸ Пауза" FontSize="12" Padding="6,8" Clicked="OnMusicAction" />
+                        <Button x:Name="MusicNextBtn" Grid.Column="2" Grid.Row="0" Text="⏭ След." FontSize="12" Padding="6,8" Clicked="OnMusicAction" />
+                        <Button x:Name="MusicRestartBtn" Grid.Column="3" Grid.Row="0" Text="↺ Сначала" FontSize="12" Padding="6,8" Clicked="OnMusicAction" />
+                        <Button x:Name="MusicStopBtn" Grid.Column="0" Grid.Row="1" Text="⏹ Стоп" FontSize="12" Padding="6,8" Clicked="OnMusicAction" />
+                        <Button x:Name="MusicVolDownBtn" Grid.Column="1" Grid.Row="1" Text="🔊 −" FontSize="12" Padding="6,8" Clicked="OnMusicAction" />
+                        <Button x:Name="MusicVolUpBtn" Grid.Column="2" Grid.Row="1" Text="🔊 +" FontSize="12" Padding="6,8" Clicked="OnMusicAction" />
+                        <Button x:Name="AirPlayToggleBtn" Grid.Column="3" Grid.Row="1" Text="▶ AirPlay вкл" FontSize="12" Padding="6,8" Clicked="OnMusicAction"
+                                BackgroundColor="{AppThemeBinding Light=#E3E7F0, Dark=#2A3040}" TextColor="{AppThemeBinding Light=#333, Dark=#E8EAF0}" CornerRadius="8" />
+                    </Grid>
+                    <Label x:Name="MusicNowLabel" Text="Сейчас играет: —" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    <Label x:Name="MusicStateLabel" Text="" FontSize="12" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                    <Label x:Name="MusicQueueLabel" Text="" FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                    <Button x:Name="MusicLikeBtn" Text="♡ Лайк треку" FontSize="12" Padding="6,8" HorizontalOptions="Start" Clicked="OnMusicLike" />
+                    <Label x:Name="MusicStatusLabel" Text="Музыка: статус ещё не запрашивался" FontSize="12" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                    <Label Text="Треки играет колонка с Алисой: кнопки пульта управляют её музыкальной очередью моста, ♥ лайкает текущий трек (лайки хранятся в приложении)." FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
                 </VerticalStackLayout>
             </Frame>
 
             <!-- LLM test -->
-            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="LLM, что отвечает Алисе" FontSize="13" FontAttributes="Bold" TextColor="#222" />
+                    <Label Text="LLM, что отвечает Алисе" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
                     <Label x:Name="LlmEndpointLabel" Text="" FontSize="12" TextColor="#8A8F9C" LineBreakMode="CharacterWrap" />
                     <Button x:Name="LlmTestBtn" Text="🔌 Проверить LLM" Clicked="OnTestLlm" HorizontalOptions="Start" />
                     <Label x:Name="LlmTestResult" Text="" FontSize="13" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
                 </VerticalStackLayout>
             </Frame>
 
-            <!-- Services -->
-            <Label Text="Сервисы дома" FontSize="15" FontAttributes="Bold" TextColor="#222" />
-            <Button x:Name="CheckAllBtn" Text="🔄 Проверить всё" Clicked="OnCheckAll" HorizontalOptions="Start" />
+            <!-- Network self-diagnostic -->
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Диагностика сети" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
+                    <Label x:Name="NetDiagLabel" Text="…" FontSize="12" TextColor="#8A8F9C" LineBreakMode="CharacterWrap" />
+                </VerticalStackLayout>
+            </Frame>
 
-            <CollectionView x:Name="ServiceList" SelectionMode="None">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Frame Margin="0,3" Padding="12,10" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
-                            <Grid ColumnDefinitions="Auto,*,Auto" RowSpacing="10" ColumnSpacing="10">
-                                <Ellipse Grid.Column="0" WidthRequest="12" HeightRequest="12" VerticalOptions="Center">
-                                    <Ellipse.Fill>
-                                        <SolidColorBrush Color="{Binding DotColor}" />
-                                    </Ellipse.Fill>
-                                </Ellipse>
-                                <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
-                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="#1B1D23" />
-                                    <Label Text="{Binding Url}" FontSize="11" TextColor="#8A8F9C" LineBreakMode="CharacterWrap" />
-                                    <Label Text="{Binding StatusText}" FontSize="11" TextColor="#8A8F9C" />
-                                </VerticalStackLayout>
-                                <Button Grid.Column="2" Text="Открыть" FontSize="12" Padding="10,6"
-                                        BackgroundColor="#E3E7F0" TextColor="#333" CornerRadius="8"
-                                        Clicked="OnOpenService" CommandParameter="{Binding .}" />
-                            </Grid>
-                        </Frame>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+            <!-- Bridge journal -->
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label Text="Журнал моста" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" VerticalOptions="Center" />
+                        <Button x:Name="ClearLogBtn" Grid.Column="1" Text="Очистить" FontSize="12" Padding="10,6"
+                                BackgroundColor="{AppThemeBinding Light=#E3E7F0, Dark=#2A3040}" TextColor="{AppThemeBinding Light=#333, Dark=#E8EAF0}" CornerRadius="8"
+                                Clicked="OnClearBridgeLog" />
+                    </Grid>
+                    <VerticalStackLayout x:Name="BridgeLogList" Spacing="4" />
+                    <Label Text="Последние 15 событий моста и сети; авто-опрос healthz раз в 60 с. Журнал живёт в памяти приложения (bridge-log.json)." FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Frame>
 
         </VerticalStackLayout>
     </ScrollView>

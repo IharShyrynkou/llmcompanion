@@ -28,29 +28,54 @@ public record BridgeStatus(
 /// </summary>
 public static class BridgeClient
 {
-    static readonly HttpClient Http = Create();
-
-    static HttpClient Create()
+    /// <summary>
+    /// Fresh client per attempt: some Android Wi-Fi stacks steer individual sockets
+    /// onto a dead MLO link, so a pooled connection can hang forever. A brand-new
+    /// handler per retry gives the connect a fresh socket (and fresh flow steering).
+    /// </summary>
+    public static HttpClient FreshClient(double timeoutSeconds)
     {
-        var handler = new HttpClientHandler
+        var handler = new SocketsHttpHandler
         {
-            ServerCertificateCustomValidationCallback = (_, _, _, _) => true
+            SslOptions = new System.Net.Security.SslClientAuthenticationOptions
+            {
+                RemoteCertificateValidationCallback = (_, _, _, _) => true
+            },
+            ConnectCallback = ConnectV4Async,
         };
-        return new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(8) };
+        return new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(timeoutSeconds) };
     }
 
-    public static async Task<BridgeStatus?> FetchAsync(string baseUrl)
+    /// <summary>
+    /// Forces a plain IPv4 TCP connect. Some Android devices (ColorOS/OPO) hang the
+    /// default IPv6-first socket towards private LAN addresses while internet targets
+    /// connect fine, so both homelab clients use this callback.
+    /// </summary>
+    public static async ValueTask<Stream> ConnectV4Async(SocketsHttpConnectionContext context, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(baseUrl)) return null;
-        try
+        var ep = context.DnsEndPoint;
+        var tcp = new System.Net.Sockets.TcpClient(System.Net.Sockets.AddressFamily.InterNetwork);
+        await tcp.ConnectAsync(ep.Host, ep.Port, ct).ConfigureAwait(false);
+        return tcp.GetStream();
+    }
+
+    public static async Task<(BridgeStatus? Status, string? Error)> FetchAsync(string baseUrl, int attempts = 3)
+    {
+        if (string.IsNullOrWhiteSpace(baseUrl)) return (null, "адрес моста пустой");
+        string? lastError = null;
+        var swTotal = System.Diagnostics.Stopwatch.StartNew();
+        for (int attempt = 1; attempt <= attempts; attempt++)
         {
-            var url = baseUrl.TrimEnd('/') + "/healthz";
-            using var resp = await Http.GetAsync(url);
-            if (!resp.IsSuccessStatusCode) return null;
-            var json = await resp.Content.ReadAsStringAsync();
-            using var doc = JsonDocument.Parse(json);
-            var r = doc.RootElement;
-            return new BridgeStatus(
+            try
+            {
+                var url = baseUrl.TrimEnd('/') + "/healthz";
+                using var http = FreshClient(12);
+                using var resp = await http.GetAsync(url);
+                if (!resp.IsSuccessStatusCode) return (null, $"HTTP {(int)resp.StatusCode} на {url}");
+                var json = await resp.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(json);
+                var r = doc.RootElement;
+                var st = new BridgeStatus(
                 Str(r, "status"), Str(r, "mode"),
                 Int(r, "client_frames"), Int(r, "server_frames"),
                 Bool(r, "conversation_log_enabled"), Int(r, "conversation_log_failures"),
@@ -60,8 +85,17 @@ public static class BridgeClient
                 Str(r, "routing_default_route"), Int(r, "routing_rules"),
                 NestedStr(r, "airplay", "state"), NestedBool(r, "airplay", "enabled"),
                 Str(r, "routing_revision"));
+                BridgeLogStore.Add("bridge", $"healthz OK {swTotal.ElapsedMilliseconds} ms · mode {st.Mode} · кадры {st.ClientFrames}→{st.ServerFrames} · правил {st.RoutingRules}");
+                return (st, null);
+            }
+            catch (Exception ex)
+            {
+                lastError = ex.Message;
+                if (attempt < attempts) await Task.Delay(400 * attempt);
+            }
         }
-        catch { return null; }
+        BridgeLogStore.Add("bridge", $"healthz FAIL после {attempts} попыток ({swTotal.ElapsedMilliseconds} ms): {lastError ?? "мост недоступен"}");
+        return (null, lastError ?? "мост недоступен");
     }
 
     static bool TryGet(JsonElement e, string p, out JsonElement v) => e.TryGetProperty(p, out v);

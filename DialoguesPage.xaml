@@ -3,42 +3,63 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="LLMCompanion.DialoguesPage"
              Title="Диалоги"
-             BackgroundColor="#F4F6FB">
+             BackgroundColor="{AppThemeBinding Light=#F4F6FB, Dark=#12141A}">
 
     <ScrollView>
         <VerticalStackLayout Padding="18" Spacing="14">
 
-            <Label Text="Диалоги Алисы" Style="{StaticResource Headline}" TextColor="#222" />
+            <Label Text="Диалоги Алисы" Style="{StaticResource Headline}" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
             <Label Text="Чем мост отвечает на голосовые вопросы колонки." FontSize="13" TextColor="#8A8F9C" />
 
             <Button x:Name="RefreshBtn" Text="🔄 Обновить" Clicked="OnRefresh" HorizontalOptions="Start" />
 
-            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="#FFFFFF" BorderColor="Transparent">
-                <VerticalStackLayout Spacing="10">
-                    <Grid ColumnDefinitions="Auto,*" RowSpacing="8" ColumnSpacing="12">
-                        <Label Grid.Column="0" Text="Режим" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="ModeLabel" Grid.Column="1" Text="—" FontSize="13" FontAttributes="Bold" TextColor="#222" />
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Режим" FontSize="12" TextColor="#8A8F9C" />
+                        <Label x:Name="ModeLabel" Text="—" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Лог диалогов" FontSize="12" TextColor="#8A8F9C" />
+                        <Label x:Name="LogLabel" Text="—" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Ошибок лога" FontSize="12" TextColor="#8A8F9C" />
+                        <Label x:Name="FailuresLabel" Text="—" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Кадров голос → ответ" FontSize="12" TextColor="#8A8F9C" />
+                        <Label x:Name="FramesLabel" Text="—" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Контекст диалога" FontSize="12" TextColor="#8A8F9C" />
+                        <Label x:Name="ContextLabel" Text="—" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Маршрутизация" FontSize="12" TextColor="#8A8F9C" />
+                        <Label x:Name="RoutingLabel" Text="—" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
 
-                        <Label Grid.Column="0" Grid.Row="1" Text="Лог диалогов" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="LogLabel" Grid.Column="1" Grid.Row="1" Text="—" FontSize="13" TextColor="#222" />
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Диалоги с Алисой" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
+                    <VerticalStackLayout x:Name="DialogsList" Spacing="8" />
+                    <Label Text="Расшифровки из API моста: http://&lt;хост&gt;:2704/diagnostics/api/history (панель диагностики моста, до 20 последних реплик)." FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Frame>
 
-                        <Label Grid.Column="0" Grid.Row="2" Text="Ошибок лога" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="FailuresLabel" Grid.Column="1" Grid.Row="2" Text="—" FontSize="13" TextColor="#222" />
-
-                        <Label Grid.Column="0" Grid.Row="3" Text="Кадров голос → ответ" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="FramesLabel" Grid.Column="1" Grid.Row="3" Text="—" FontSize="13" TextColor="#222" />
-
-                        <Label Grid.Column="0" Grid.Row="4" Text="Контекст диалога" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="ContextLabel" Grid.Column="1" Grid.Row="4" Text="—" FontSize="13" TextColor="#222" />
-
-                        <Label Grid.Column="0" Grid.Row="5" Text="Маршрутизация" FontSize="13" TextColor="#8A8F9C" />
-                        <Label x:Name="RoutingLabel" Grid.Column="1" Grid.Row="5" Text="—" FontSize="13" TextColor="#222" />
-                    </Grid>
+            <Frame Padding="14" CornerRadius="12" HasShadow="False" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Журнал активности Алисы" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
+                    <VerticalStackLayout x:Name="AliceLogList" Spacing="4" />
+                    <Label Text="При каждом обновлении сводки сравниваются счётчики моста: прирост кадров = Алиса говорила, прирост ответов = колонка ответила. Полные расшифровки реплик — в conversations.jsonl на сервере моста (/opt/quasar-bridge/runtime/)." FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
                 </VerticalStackLayout>
             </Frame>
 
             <Label x:Name="NoteLabel"
-                   Text="Полная история разговоров не отдаётся по HTTP — мост пишет её в файл conversations.jsonl на своём сервере (/opt/quasar-bridge/runtime/). Здесь — сводка из healthz."
+                   Text="Сводка — из healthz моста, расшифровки реплик — из API панели диагностики моста (порт 2704). Итог записи — в conversations.jsonl на сервере моста (/opt/quasar-bridge/runtime/)."
                    FontSize="12" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
 
         </VerticalStackLayout>

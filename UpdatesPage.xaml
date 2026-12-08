@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LLMCompanion.UpdatesPage"
+             Title="Обновления"
+             BackgroundColor="{AppThemeBinding Light=#F4F6FB, Dark=#12141A}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="🔄 Обновления" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#1B1D23, Dark=#E8EAF0}" />
+            <Label x:Name="CurrentVersionLabel" Text="Текущая версия: …" FontSize="14" TextColor="#5A6072" />
+
+            <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E222B}" Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="StatusLabel"
+                           Text="Нажми «Проверить обновления» — узнаешь актуальную версию APK."
+                           FontSize="14" TextColor="{AppThemeBinding Light=#1B1D23, Dark=#E8EAF0}" LineBreakMode="WordWrap" />
+                    <Button x:Name="CheckBtn" Text="🔄 Проверить обновления"
+                            FontSize="15" Padding="14,12" CornerRadius="10"
+                            BackgroundColor="#512BD4" TextColor="White" Clicked="OnCheck" />
+                    <Button x:Name="DownloadBtn" Text="⬇️ Скачать обновление"
+                            FontSize="15" Padding="14,12" CornerRadius="10"
+                            BackgroundColor="{AppThemeBinding Light=#E3E7F0, Dark=#2A3040}" TextColor="{AppThemeBinding Light=#333333, Dark=#E8EAF0}"
+                            IsEnabled="False" Clicked="OnDownload" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Проверка идёт по GitHub-релизам репозитория (репозиторий настраивается в «Настройках» → «Обновление через GitHub»)."
+                   FontSize="12" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LLMCompanion.SupportPage"
+             Title="Поддержка"
+             BackgroundColor="{AppThemeBinding Light=#F4F6FB, Dark=#12141A}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+
+            <Label Text="Техподдержка" Style="{StaticResource Headline}" TextColor="{AppThemeBinding Light=#222, Dark=#E8EAF0}" />
+            <Label Text="Кидай баги, замечания и пожелания — они улетят в Telegram-боту, а я их поправлю." FontSize="13" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Тип" FontSize="12" TextColor="#8A8F9C" />
+                <Picker x:Name="KindPicker" FontSize="14" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Сообщение" FontSize="12" TextColor="#8A8F9C" />
+                <Editor x:Name="FeedbackEditor" AutoSize="TextChanges" FontSize="14" HeightRequest="140"
+                        Placeholder="Опиши баг, замечание или пожелание…" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="📨 Отправить" Clicked="OnSend" />
+                <Button Grid.Column="1" Text="💬 Чат с ботом" BackgroundColor="#3A3F4B" TextColor="White" Clicked="OnOpenBot" />
+            </Grid>
+
+            <Label x:Name="ResultLabel" Text="" FontSize="13" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+
+            <Label Text="Можно писать и напрямую боту в Telegram — я читаю сообщения и чиню приложение." FontSize="11" TextColor="#8A8F9C" LineBreakMode="WordWrap" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
