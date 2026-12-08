@@ -119,6 +119,14 @@ public partial class DialoguesPage : ContentPage
             var answer = it.TryGetProperty("answer", out var a) ? a.GetString() ?? "" : "";
             var route = it.TryGetProperty("route", out var r) ? r.GetString() ?? "" : "";
             var status = it.TryGetProperty("status", out var s) ? s.GetString() : null;
+            var speaker = it.TryGetProperty("speaker", out var sp) && !string.IsNullOrWhiteSpace(sp.GetString()) ? sp.GetString()! : "Вы";
+            if (speaker == "Вы")
+            {
+                // Fallback for turns logged before the bridge tracked speakers:
+                // Alice's enrollment greeting names the speaker («познакомиться с вами, X»).
+                var m = System.Text.RegularExpressions.Regex.Match(answer, @"(?:вас зовут|познакомиться с вами)\s+([А-ЯЁа-яёA-Za-z][А-ЯЁа-яёA-Za-z\-]{1,29})");
+                if (m.Success) speaker = m.Groups[1].Value;
+            }
 
             var block = new VerticalStackLayout { Spacing = 2 };
             block.Children.Add(new Label
@@ -129,7 +137,7 @@ public partial class DialoguesPage : ContentPage
             });
             block.Children.Add(new Label
             {
-                Text = $"Вы: {query}",
+                Text = $"{speaker}: {query}",
                 FontSize = 13,
                 FontAttributes = FontAttributes.Bold,
                 TextColor = dark ? Color.FromArgb("#E8EAF0") : Color.FromArgb("#222"),
